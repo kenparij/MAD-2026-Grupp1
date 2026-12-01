@@ -144,6 +144,7 @@ fun POIItem(
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = poi.description)
 
+            // adds an image to the POI, if there is one in the database
             if (poi.imageurl.isNotBlank()) {
                 Spacer(modifier = Modifier.height(12.dp))
                 AsyncImage(
@@ -155,6 +156,17 @@ fun POIItem(
                         .height(240.dp)
                         .clip(RoundedCornerShape(8.dp))
                 )
+
+                // adds a source for the image, IF it requires attribution and
+                // the credit is given in the database
+                if (!poi.imagecredit.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = poi.imagecredit,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }
