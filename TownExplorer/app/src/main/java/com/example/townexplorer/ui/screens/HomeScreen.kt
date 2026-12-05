@@ -18,6 +18,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.LaunchedEffect
@@ -161,8 +168,38 @@ fun POIItem(
                 // the credit is given in the database
                 if (!poi.imagecredit.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(4.dp))
+
+                    val credit = poi.imagecredit
+                    val license = poi.imagelicense.orEmpty()
+                    val url = poi.imagecrediturl.orEmpty()
+                    val licenseStart = if (license.isNotBlank()) credit.indexOf(license) else -1
+
+                    val linkStyles = TextLinkStyles(
+                        style = SpanStyle(
+                            color = MaterialTheme.colorScheme.primary,
+                            textDecoration = TextDecoration.Underline
+                        )
+                    )
+
+                    val creditText = buildAnnotatedString {
+                        when {
+                            // No link available: plain text
+                            url.isBlank() -> append(credit)
+
+                            // Link only the license name
+                            licenseStart >= 0 -> {
+                                append(credit.substring(0, licenseStart))
+                                withLink(LinkAnnotation.Url(url, linkStyles)) { append(license) }
+                                append(credit.substring(licenseStart + license.length))
+                            }
+
+                            // Fallback: imagelicense missing or not found in the text
+                            else -> withLink(LinkAnnotation.Url(url, linkStyles)) { append(credit) }
+                        }
+                    }
+
                     Text(
-                        text = poi.imagecredit,
+                        text = creditText,
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

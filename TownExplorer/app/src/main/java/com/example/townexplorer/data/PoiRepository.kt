@@ -17,7 +17,9 @@ data class PointOfInterest(
     val type: String = "",
     val imageurl: String = "",
     val location: GeoPoint = GeoPoint(0.0, 0.0),
-    val imagecredit: String? = null
+    val imagecredit: String? = null,
+    val imagelicense: String? = null,
+    val imagecrediturl: String? = null
 ) {
     fun toLatLng(): LatLng = LatLng(location.latitude, location.longitude)
 }
