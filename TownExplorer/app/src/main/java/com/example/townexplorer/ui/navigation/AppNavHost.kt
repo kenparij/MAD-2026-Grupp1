@@ -1,5 +1,6 @@
 package com.example.townexplorer.ui.navigation
 
+import java.io.File
 import android.widget.Toast
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -31,6 +32,7 @@ import com.example.townexplorer.ui.screens.ProfileScreen
 import com.example.townexplorer.ui.screens.QuestsScreen
 import com.example.townexplorer.ui.screens.SignUpScreen
 import com.example.townexplorer.ui.screens.buildCategoryQuests
+import com.example.townexplorer.data.ProfileImageStorage
 import kotlinx.coroutines.launch
 
 // Screen fade duration
@@ -209,10 +211,16 @@ fun AppNavHost(
                         var profile by remember { mutableStateOf<UserProfile?>(null) }
                         var completedQuests by remember { mutableStateOf(0) }
                         var totalQuests by remember { mutableStateOf(0) }
+                        var avatarFile by remember { mutableStateOf<File?>(null) }
+                        var avatarVersion by remember { mutableStateOf(0L) }
 
-                        // Loads the profile and quest progress from Firestore
+                        // Loads the profile, quest progress from Firestore and profile picture from
+                        // local storage
                         LaunchedEffect(user?.uid) {
                             if (user != null) {
+                                avatarFile = ProfileImageStorage.getSavedAvatarFile(context, user.uid)
+                                avatarVersion = avatarFile?.lastModified() ?: 0L
+
                                 profile = UserRepository.getProfile(user.uid)
                                 val allPois = PoiRepository.getAllPois()
                                 val visitedPoiIds = UserRepository.getVisitedPoiIds(user.uid)
@@ -220,6 +228,7 @@ fun AppNavHost(
                                 totalQuests = quests.size
                                 completedQuests = quests.count { it.isCompleted }
                             } else {
+                                avatarFile = null
                                 profile = null
                                 completedQuests = 0
                                 totalQuests = 0
@@ -229,8 +238,26 @@ fun AppNavHost(
                         ProfileScreen(
                             displayName = profile?.displayName,
                             email = profile?.email ?: user?.email.orEmpty(),
+                            avatarFile = avatarFile,
+                            avatarVersion = avatarVersion,
                             completedQuests = completedQuests,
                             totalQuests = totalQuests,
+                            onAvatarSelected = { selectedUri ->
+                                val uid = user?.uid ?: return@ProfileScreen
+                                scope.launch {
+                                    val saved = ProfileImageStorage.saveAvatarFromUri(context, uid, selectedUri)
+                                    if (saved != null) {
+                                        avatarFile = saved
+                                        avatarVersion = System.currentTimeMillis()
+                                    } else {
+                                        Toast.makeText(
+                                            context,
+                                            "Could not save profile picture",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
+                            },
                             onLogOut = {
                                 // Logs out and clears the back stack
                                 AuthRepository.signOut()

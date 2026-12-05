@@ -1,6 +1,14 @@
 package com.example.townexplorer.ui.screens
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,8 +18,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -22,29 +32,40 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import com.example.townexplorer.ui.theme.Error
 import com.example.townexplorer.ui.theme.PurpleGrey40
+import java.io.File
 
 /**
  * Displays the user's profile, quest progress, and account actions
- *
- * @param displayName - the user's name (null if not set).
- * @param email - the user's e-mail.
- * @param completedQuests - number of completed quests.
- * @param totalQuests - number of all quests.
- * @param onLogOut - called when "Log out" is pressed.
  */
 @Composable
 fun ProfileScreen(
     displayName: String?,
     email: String,
+    avatarFile: File? = null,
+    avatarVersion: Long = 0L,
     completedQuests: Int = 0,
     totalQuests: Int = 0,
+    onAvatarSelected: (Uri) -> Unit = {},
     onLogOut: () -> Unit = {}
 ) {
     val progress = if (totalQuests > 0) completedQuests.toFloat() / totalQuests.toFloat() else 0f
+
+    // Android Photo Picker (`PickVisualMedia`) in Jetpack Compose:
+    //      Source: https://developer.android.com/training/data-storage/shared/photopicker#compose
+    val photoPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            onAvatarSelected(uri)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -54,13 +75,55 @@ fun ProfileScreen(
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Profile Avatar
-        Icon(
-            imageVector = Icons.Default.AccountCircle,
-            contentDescription = "Profile Picture",
-            tint = MaterialTheme.colorScheme.secondary,
-            modifier = Modifier.size(120.dp)
-        )
+        // Clickable profile picture with a camer icon
+        Box(
+            contentAlignment = Alignment.BottomEnd,
+            modifier = Modifier
+                .size(120.dp)
+                .clickable {
+                    photoPickerLauncher.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    )
+                }
+        ) {
+            if (avatarFile != null) {
+                AsyncImage(
+                    // Coil will refresh the picture immediately - if the file is overwritten
+                    //      Source: https://coil-kt.github.io/coil/compose/#asyncimage
+                    model = "${avatarFile.absolutePath}?v=$avatarVersion",
+                    contentDescription = "Profile Picture",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                        .border(2.dp, MaterialTheme.colorScheme.secondary, CircleShape)
+                )
+            } else {
+                Icon(
+                    imageVector = Icons.Default.AccountCircle,
+                    contentDescription = "Profile Picture",
+                    tint = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+
+            // Small camera icon in the bottom right corner
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .border(2.dp, MaterialTheme.colorScheme.surface, CircleShape)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.CameraAlt,
+                    contentDescription = "Change Profile Picture",
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -137,7 +200,6 @@ fun ProfileScreen(
                 text = "Log out",
                 color = Error,
             )
-
         }
     }
 }
