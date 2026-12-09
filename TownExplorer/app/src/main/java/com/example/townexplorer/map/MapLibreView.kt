@@ -3,7 +3,10 @@ package com.example.townexplorer.map
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationListener
@@ -11,13 +14,30 @@ import android.location.LocationManager
 import android.view.Gravity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocationOff
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SmallFloatingActionButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -31,6 +51,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -88,6 +109,14 @@ fun hasLocationPermission(context: Context): Boolean {
     ) == PackageManager.PERMISSION_GRANTED
 
     return fineGranted || coarseGranted
+}
+
+// Returns true if location services (GPS or network) are enabled on the device.
+fun isLocationEnabled(context: Context, locationManager: LocationManager): Boolean {
+    if (!hasLocationPermission(context)) return false
+    val gpsEnabled = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
+    val networkEnabled = locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+    return gpsEnabled || networkEnabled
 }
 
 // Newest cached location from any provider, null if there is none
@@ -296,9 +325,26 @@ fun MapLibreView(
     }
 
     var isPermissionGranted by remember { mutableStateOf(hasLocationPermission(context)) }
+    var isGpsEnabled by remember { mutableStateOf(isLocationEnabled(context, locationManager)) }
     var loadedMapInstance by remember { mutableStateOf<MapLibreMap?>(null) }
     var loadedStyleInstance by remember { mutableStateOf<Style?>(null) }
     var activeLocationListener by remember { mutableStateOf<LocationListener?>(null) }
+
+    DisposableEffect(context) {
+        val filter = IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION)
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (context != null) {
+                    isPermissionGranted = hasLocationPermission(context)
+                    isGpsEnabled = isLocationEnabled(context, locationManager)
+                }
+            }
+        }
+        context.registerReceiver(receiver, filter)
+        onDispose {
+            context.unregisterReceiver(receiver)
+        }
+    }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
@@ -363,7 +409,11 @@ fun MapLibreView(
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_START -> mapView.onStart()
-                Lifecycle.Event.ON_RESUME -> mapView.onResume()
+                Lifecycle.Event.ON_RESUME -> {
+                    mapView.onResume()
+                    isPermissionGranted = hasLocationPermission(context)
+                    isGpsEnabled = isLocationEnabled(context, locationManager)
+                }
                 Lifecycle.Event.ON_PAUSE -> mapView.onPause()
                 Lifecycle.Event.ON_STOP -> mapView.onStop()
                 else -> Unit
@@ -505,6 +555,45 @@ fun MapLibreView(
                 drawLine(iconColor, Offset(center.x, center.y + innerTick), Offset(center.x, center.y + outerTick), stroke, StrokeCap.Round)
                 drawLine(iconColor, Offset(center.x - innerTick, center.y), Offset(center.x - outerTick, center.y), stroke, StrokeCap.Round)
                 drawLine(iconColor, Offset(center.x + innerTick, center.y), Offset(center.x + outerTick, center.y), stroke, StrokeCap.Round)
+            }
+        }
+        //Red popup when location permissions are turned off
+        //assisted by Google Gemini
+
+        AnimatedVisibility(
+            visible = !isPermissionGranted || !isGpsEnabled,
+            enter = fadeIn() + slideInVertically(),
+            exit = fadeOut() + slideOutVertically(),
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .statusBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        ) {
+            Surface(
+                color = MaterialTheme.colorScheme.error,
+                contentColor = MaterialTheme.colorScheme.onError,
+                shape = RoundedCornerShape(12.dp),
+                shadowElevation = 6.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.LocationOff,
+                        contentDescription = "No GPS",
+                        tint = MaterialTheme.colorScheme.onError,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = if (!isPermissionGranted) "Location permission required to explore." else "No GPS location. Please turn on location.",
+                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onError
+                    )
+                }
             }
         }
     }
