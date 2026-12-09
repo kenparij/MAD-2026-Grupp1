@@ -66,14 +66,14 @@ import org.maplibre.geojson.Feature
 import org.maplibre.geojson.FeatureCollection
 import org.maplibre.geojson.Point
 
-
+// Error resolving and code maintenance assisted by Google Gemini
 private const val MAP_STYLE_URL =
     "https://tiles.openfreemap.org/styles/liberty"
 
 // Approximate centre of Tartu
 private val TARTU_CENTER = LatLng(58.379, 26.724)
 
-private const val POI_DISCOVERY_RADIUS_METERS = 20f
+private const val POI_DISCOVERY_RADIUS_METERS = 35f
 
 //Returns true if the user has granted either fine (GPS) or coarse (network) location permission.
 fun hasLocationPermission(context: Context): Boolean {
