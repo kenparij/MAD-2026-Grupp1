@@ -1,0 +1,132 @@
+Privacy Policy
+Last updated: 2 December 2026
+
+1. Introduction
+This Privacy Policy explains how Townexplorer ("the App", "we", "us", or "our") collects, uses, stores, and protects personal information when you use our location-based exploration application.
+Townexplorer is an exploration app that allows users to discover Tartu, Estonia, through a fog-of-war map. As users physically explore the city, previously hidden areas of the map become uncovered. The App saves discovered map tiles to the user's account so that exploration progress can be continued later.
+We are committed to respecting your privacy and complying with the General Data Protection Regulation (GDPR) and applicable Estonian laws.
+
+2. Information We Collect
+
+2.1 Account Information
+When you register for Townexplorer, we collect:
+Email address.
+Account authentication information.
+Unique user identifier.
+Users create accounts using an email address and password.
+Authentication is handled through Firebase Authentication. Passwords are processed by Firebase and are not stored by Townexplorer as readable plain text.
+
+2.2 Location Information
+Townexplorer uses your device's location to determine which areas of the map you have explored.
+Location access is requested only while the App is in use.
+We use your location to:
+Determine your approximate position on the map.
+Identify which map tiles you have visited.
+Reveal previously unexplored areas.
+We store visited map tile information, not a continuous history of your GPS coordinates.
+Your device's location is used to calculate exploration progress. We do not intentionally maintain a historical record of your precise movements.
+Location access can be disabled through your device settings. Disabling location access may prevent the main exploration features from working.
+
+2.3 Exploration Progress
+We store exploration information associated with your account, including:
+IDs or identifiers of map tiles you have visited.
+Information about which areas of the map have been uncovered.
+Exploration progress needed to restore your map between sessions.
+This information allows you to retain your discoveries when logging out, logging back in, or using another supported device.
+
+2.4 Technical Information
+Firebase and other technical services used by the App may process limited technical information necessary to provide their services.
+This may include:
+IP addresses.
+Device and browser information.
+Authentication and security logs.
+Technical error information.
+The exact information processed depends on the Firebase services and configuration used by Townexplorer.
+
+3. How We Use Your Information
+We use your information to:
+Create and manage your account.
+Authenticate users.
+Save and restore exploration progress.
+Determine which map tiles have been discovered.
+Provide the location-based exploration functionality.
+Maintain application security.
+Identify and resolve technical problems.
+We do not sell your personal information.
+We do not use your location information for targeted advertising.
+
+4. Legal Basis for Processing
+We process personal information under the GDPR using the following legal bases, as applicable:
+Performance of a contract: Processing account information, authentication information, and visited map tiles is necessary to provide Townexplorer's core functionality.
+Legitimate interests: We may process limited technical and security information to maintain the App, prevent abuse, and protect our services, where our interests do not override your rights.
+Consent: We rely on consent where required, including where applicable for optional location access or additional processing activities.
+You may withdraw consent at any time where processing is based on consent. This does not affect processing carried out before withdrawal.
+
+5. Data Storage and Retention
+Townexplorer uses Firebase services provided by Google to support authentication and data storage.
+Your account information and exploration progress are stored electronically.
+Our retention policy is:
+While your account is active, we retain the information necessary to provide the App and preserve your exploration progress.
+When you request account deletion, we initiate deletion of your account and associated exploration information.
+Data in backups and certain Firebase systems may take up to six months (180 days) to be fully removed, depending on the applicable provider's deletion processes.
+We may retain limited information where required by law or necessary to establish, exercise, or defend legal claims.
+We aim to avoid retaining personal information longer than necessary.
+
+6. Third-Party Services
+Townexplorer uses Firebase, a service provided by Google LLC, for application infrastructure.
+Depending on the services enabled, Firebase may provide:
+Firebase Authentication for email and password login.
+Firebase database services for storing visited map tiles and exploration progress.
+Other infrastructure services necessary for the App.
+Firebase may process certain technical and account-related information to provide its services.
+For more information, please review:
+https://firebase.google.com/support/privacy
+Google's Privacy Policy:
+https://policies.google.com/privacy
+
+7. Data Sharing
+We do not sell, rent, or trade your personal information.
+Information may be processed by Firebase and other necessary infrastructure providers to operate Townexplorer.
+We may also disclose information where required by law or where necessary to protect the rights, security, and integrity of the App and its users.
+Your individual exploration history is not made publicly available by default.
+
+8. Your GDPR Rights
+Under the GDPR, you may have the right to:
+Access your personal information.
+Correct inaccurate information.
+Request deletion of your personal information.
+Request restriction of processing.
+Object to certain processing activities.
+Request a portable copy of your information.
+Withdraw consent where processing is based on consent.
+Lodge a complaint with a supervisory authority.
+To exercise these rights, contact us using the contact details provided below.
+
+9. Account Deletion
+You may request deletion of your Townexplorer account at any time by sending an account deletion request to:
+Email: townexplorer@gmail.com*
+Please include enough information for us to identify your account.
+Upon receiving a valid request, we will initiate deletion of your account and associated exploration progress.
+Some information may remain temporarily in backups or be retained where legally required.
+
+10. Children's Privacy and Minimum Age
+Townexplorer is intended for individuals aged 16 and older.
+You must be at least 16 years old to create an account or use the App.
+We do not knowingly permit individuals below this minimum age to register.
+
+11. Data Security
+We take reasonable technical and organisational measures to protect personal information against unauthorised access, alteration, disclosure, or destruction.
+We use Firebase infrastructure and authentication services to support secure account management and data storage.
+Access to stored information should be restricted through appropriate authentication and database security rules.
+However, no electronic storage or transmission method is completely secure, and we cannot guarantee absolute security.
+
+12. Changes to This Privacy Policy
+We may update this Privacy Policy when necessary.
+Significant changes will be communicated through the App or another appropriate method.
+
+13. Contact Information
+For questions, privacy requests, or account deletion requests, contact:
+Application: Townexplorer
+Data Controller: Townexplorer*
+Email:  townexplorer@gmail.com*
+Location: Tartu, Estonia

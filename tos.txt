@@ -1,0 +1,124 @@
+Last updated: 2 December 2026
+
+1. Introduction
+Welcome to Townexplorer.
+These Terms of Service ("Terms") govern your access to and use of Townexplorer (the "App"), a location-based exploration application designed to encourage users to discover Tartu, Estonia.
+Townexplorer uses a fog-of-war map that reveals previously unexplored areas as users physically visit them. Your exploration progress is saved to your account.
+By creating an account or using the App, you agree to these Terms.
+If you do not agree with these Terms, you must not use the App.
+
+2. Eligibility and User Accounts
+You must be at least 16 years old to create an account or use Townexplorer.
+To register, you must provide a valid email address and create a password.
+You are responsible for:
+Providing accurate registration information.
+Keeping your account credentials confidential.
+Maintaining the security of your account.
+Not sharing your account with others in a way that violates these Terms.
+You must notify us if you become aware of unauthorised access to your account.
+We reserve the right to suspend accounts that violate these Terms, subject to applicable law.
+
+3. How Townexplorer Works
+Townexplorer provides a location-based exploration experience.
+The App allows users to:
+View a map of Tartu containing unexplored areas.
+Discover previously hidden map tiles by physically exploring the city.
+Reveal areas of the map as they are visited.
+Save exploration progress to their account.
+Continue exploring across supported sessions and devices.
+The App uses your device's location while the App is in use to determine which map tiles have been visited.
+Your exploration progress is stored as visited map tile information rather than a continuous GPS movement history.
+Location accuracy may vary depending on your device, GPS reception, network conditions, and environmental factors.
+We do not guarantee that every visit will be detected or recorded correctly.
+
+4. Location Permissions and User Safety
+Townexplorer requires access to your device's location for its main exploration functionality.
+Location access is used only while the App is being used.
+You may disable location permissions through your device settings. However, doing so may prevent the App from correctly recording discovered map tiles.
+Safety Requirements
+Townexplorer is designed for safe recreational exploration.
+By using the App, you agree to:
+Follow traffic laws and pedestrian safety rules.
+Respect private property and restricted areas.
+Avoid entering dangerous or prohibited locations.
+Follow local laws, signs, and instructions.
+Pay attention to your surroundings instead of focusing exclusively on your device.
+Never risk your safety or the safety of others to uncover map areas.
+The App is not a navigation or emergency service.
+You are responsible for making safe decisions while exploring.
+
+5. Acceptable Use
+You agree not to:
+Use Townexplorer for unlawful purposes.
+Manipulate or falsify your location to gain exploration progress.
+Interfere with or disrupt the App's functionality.
+Attempt to access another user's account or information.
+Exploit security vulnerabilities.
+Use automated systems to manipulate or abuse the App.
+Copy, modify, distribute, or reverse engineer the App except where permitted by applicable law.
+We may restrict or suspend access for users who violate these rules.
+
+6. Exploration Progress and Data
+Your visited map tiles and exploration progress are associated with your account.
+We aim to preserve your progress so that you can continue exploring when you return to the App.
+However, we cannot guarantee uninterrupted access or permanent preservation of exploration data.
+Progress may be affected by:
+Technical failures.
+Database or server problems.
+Software updates.
+Incorrect location readings.
+Account deletion.
+Maintenance or service interruptions.
+We will take reasonable steps to maintain the reliability of stored exploration information.
+
+7. Intellectual Property
+Townexplorer, including its original branding, interface, design, software, graphics, and content, is owned by or licensed to the App's owner.
+You are granted a limited, non-exclusive, non-transferable right to use the App for personal, non-commercial purposes.
+You may not reproduce, distribute, sell, modify, or commercially exploit the App or its original content without prior written permission, except where permitted by applicable law.
+Third-party maps, geographic data, and other licensed materials remain subject to their respective ownership and licensing conditions.
+
+8. App Availability and Changes
+We aim to provide a reliable service but do not guarantee that Townexplorer will always be available or operate without errors.
+We reserve the right to:
+Update or modify App features.
+Introduce new functionality.
+Fix bugs and technical problems.
+Temporarily suspend the App for maintenance.
+Discontinue the App or particular features where necessary.
+Where reasonably possible, we will communicate significant changes in advance.
+
+9. Disclaimer
+Townexplorer is provided for entertainment and recreational exploration purposes.
+We do not guarantee:
+That location detection will always be accurate.
+That all map information is complete or up to date.
+That every visited map tile will be recorded.
+That the App will operate without interruptions.
+That exploration progress will never be lost.
+Townexplorer is not intended to replace official maps, navigation services, or emergency services.
+Users must rely on their surroundings, official signs, and appropriate navigation tools when travelling.
+
+10. Limitation of Liability
+To the extent permitted by applicable law, the App's owner is not responsible for indirect or consequential losses resulting from the use of Townexplorer, including temporary service interruptions or technical errors.
+Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by applicable law.
+Nothing in these Terms affects mandatory consumer rights under Estonian or European Union law.
+
+11. Account Suspension and Termination
+You may stop using Townexplorer at any time.
+We may suspend or terminate accounts where users seriously or repeatedly violate these Terms, subject to applicable law.
+If you wish to delete your account, you may send a request to:
+Email:  townexplorer@gmail.com*
+Account deletion will result in the removal of associated exploration progress, subject to applicable legal retention requirements and the deletion periods described in our Privacy Policy.
+
+12. Privacy
+Your use of Townexplorer is also governed by our Privacy Policy.
+The Privacy Policy explains how we collect, use, store, and protect your account information, location-related information, and exploration progress.
+
+13. Changes to These Terms
+We may update these Terms from time to time.
+Significant changes will be communicated through the App or another appropriate method.
+Where required by applicable law, we will obtain your agreement to material changes before applying them to your continued use of the App.
+
+14. Governing Law
+These Terms are governed by the laws of the Republic of Estonia, subject to applicable European Union law and mandatory consumer protection provisions.
+Disputes will be handled by the competent courts in accordance with applicable law.
